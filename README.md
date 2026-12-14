@@ -9,22 +9,6 @@ These files are a complete web app. Put them on a free website host and anyone w
 - `sw.js`: saves the app on the phone so it works without signal
 - `icon-*.png`, `apple-touch-icon.png`: home-screen icons
 
-Keep all the files together in the same folder.
-
-## Option A: GitHub Pages (free, permanent link)
-
-1. Sign up for a free account at github.com.
-2. Click **+** (top right), then **New repository**. Name it `centre-pass`, set it to **Public**, then click **Create repository**.
-3. On the next page, click **uploading an existing file**. Drag in all the files from this folder (the files, not the folder itself). Click **Commit changes**.
-4. Go to **Settings**, then **Pages**. Under "Build and deployment", set Source to **Deploy from a branch**, Branch to **main** and folder to **/ (root)**. Click **Save**.
-5. After a minute or two, the app will be at `https://YOUR-USERNAME.github.io/centre-pass/`. The Pages settings screen shows the link.
-
-## Option B: Netlify Drop (quickest)
-
-1. Go to app.netlify.com/drop.
-2. Drag this whole folder onto the page. You get a link straight away.
-3. Sign up for a free account when it asks, or the site is taken down after a short time. You can rename the site to something friendlier in its settings.
-
 ## Adding it to a phone
 
 - **iPhone:** open the link in **Safari**, tap **Share**, then **Add to Home Screen**.
