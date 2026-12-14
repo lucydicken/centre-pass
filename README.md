@@ -16,15 +16,8 @@ These files are a complete web app. Put them on a free website host and anyone w
 
 Open it once with signal. After that it works offline.
 
-## Updating it later
-
-1. Replace `index.html` with the new version (on GitHub, open the file and upload over it).
-2. In `sw.js`, change `centre-pass-v1` to `centre-pass-v2` (then v3 and so on). This tells phones there's a new version.
-3. Phones pick up the update the next time they open the app with signal. Sometimes it takes closing and reopening it once.
-
 ## Things to know
 
 - Everyone's history, training days and custom exercises stay on their own phone. Nothing is sent anywhere and there are no accounts.
 - On iPhone, the home-screen app keeps its data separately from Safari. Deleting the app from the home screen deletes its history.
-- History from the claude.ai version doesn't carry over.
 - The link is public: anyone who has it can use the app.
