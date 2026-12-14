@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Centre Pass: netball training</title>
+<meta name="description" content="Build netball strength and conditioning sessions, follow the interval timer and track your training.">
+<meta name="theme-color" content="#0c0a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0a12" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Centre Pass">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:ital,wght@0,600;0,700;1,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--card:#f3eefb;--ink:#0c0a12;--mute:#5a5266;--line:#ddd0ef;--blue:#6a2fb3;--on:#fff;--bib:#7d3fc2;--rest:#0c0a12;--pop:#7d3fc2;--sh:#0c0a12;--band:#0c0a12;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#000;--card:#17101f;--ink:#fff;--mute:#c3b8d1;--line:#3b2a55;--blue:#c4a1ff;--on:#000;--bib:#a970ff;--rest:#fff;--pop:#8d4fd6;--sh:#7d3fc2;--band:#0c0a12}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#000;--card:#17101f;--ink:#fff;--mute:#c3b8d1;--line:#3b2a55;--blue:#c4a1ff;--on:#000;--bib:#a970ff;--rest:#fff;--pop:#8d4fd6;--sh:#7d3fc2;--band:#0c0a12}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+main{max-width:620px;margin:auto;padding:20px 16px 40px}
+h1,h2,h3{font-family:'Barlow Condensed','Arial Narrow',sans-serif;line-height:1.05;margin:0}
+h1{font-size:2.8rem;font-style:italic;font-weight:800;color:var(--blue)}
+h2{font-size:1.6rem;margin:26px 0 10px;display:flex;align-items:center;gap:8px}
+h2::before{content:'';flex:none;width:16px;height:14px;background:var(--pop);clip-path:polygon(50% 0,100% 100%,0 100%)}
+p{margin:6px 0}.mute{color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+button{font:600 1rem Barlow,system-ui,sans-serif;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:9px 16px;min-height:44px;cursor:pointer;box-shadow:2px 2px 0 var(--sh);transition:transform .1s,box-shadow .1s,background .15s}
+button:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--sh)}
+button[aria-pressed="true"]{background:var(--blue);color:var(--on)}
+button:focus-visible{outline:3px solid var(--bib);outline-offset:3px}
+.go{width:100%;margin-top:28px;padding:14px;background:var(--pop);color:#fff;border-width:3px;border-radius:18px;box-shadow:4px 4px 0 var(--sh);font:italic 800 1.7rem/1 'Barlow Condensed','Arial Narrow',sans-serif}
+.go:active{transform:translate(4px,4px)}
+li{background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:3px 3px 0 var(--sh);padding:10px 12px;margin:12px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+ul{padding:0;margin:0}li button{padding:4px 12px;min-height:38px;font-size:.9rem}
+.hero{position:relative;overflow:hidden;margin:-20px calc(50% - 50vw) 6px;padding:34px max(16px,calc(50vw - 294px)) 26px;background:var(--band);color:#fff}
+.hero .court{position:absolute;inset:0;width:100%;height:100%}
+.hero h1{position:relative;color:#fff;font-size:clamp(2.8rem,12vw,4.6rem);line-height:.95}
+.hero p{position:relative;color:#dccdf3;font-size:1.1rem;max-width:28ch;margin:10px 0 16px}
+.hero .ball{position:absolute;top:22px;right:max(16px,calc(50vw - 294px));width:clamp(58px,17vw,96px);animation:bounce 1.4s ease-in-out infinite alternate}
+@keyframes bounce{from{transform:translateY(0) rotate(0)}to{transform:translateY(16px) rotate(25deg)}}
+.bibs{position:relative;display:flex;flex-wrap:wrap;gap:6px}
+.bibs span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;color:#0c0a12;font:italic 800 1rem 'Barlow Condensed',sans-serif;border:2px solid #0c0a12}
+.bibs .c{background:#7d3fc2;color:#fff;border-color:#fff;transform:scale(1.15)}
+#timer{text-align:center}
+#phase:not(:empty){display:inline-block;background:var(--pop);color:#fff;border:2px solid var(--ink);border-radius:99px;padding:2px 14px;box-shadow:2px 2px 0 var(--sh)}
+.ring{--p:0;--c:var(--bib);width:min(78vw,320px);aspect-ratio:1;margin:16px auto;border-radius:50%;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--sh);background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring>div{width:86%;aspect-ratio:1;border-radius:50%;background:var(--card);border:3px solid var(--ink);display:grid;place-content:center}
+#clock{font:italic 800 6.5rem/1 'Barlow Condensed','Arial Narrow',sans-serif;font-variant-numeric:tabular-nums}
+#now{font-size:2.5rem;margin-top:10px}#phase{font-weight:700;font-size:1.1rem}
+#cue{font-size:1.15rem;min-height:3em}
+#timer .row{justify-content:center;margin-top:12px}
+[hidden]{display:none!important}
+.per{margin-top:18px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.stats div{background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:3px 3px 0 var(--sh);padding:10px 12px}
+.stats div:first-child{background:var(--pop);color:#fff}
+.stats b{display:block;font:italic 800 2.5rem/1 'Barlow Condensed','Arial Narrow',sans-serif}
+.stats span{font-size:.9rem;color:var(--mute)}.stats div:first-child span{color:#efe4ff}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;border-radius:18px;padding:14px;background:var(--card);box-shadow:3px 3px 0 var(--sh)}
+.tile svg{width:44px;height:44px;margin-bottom:4px}
+.tile b{font:italic 800 1.5rem/1 'Barlow Condensed','Arial Narrow',sans-serif}
+.tile span{font-weight:400;font-size:.9rem;color:var(--mute)}
+.cal .today{outline:3px solid var(--pop);outline-offset:1px}
+.cal .out{opacity:.35}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center;font-size:.9rem}
+.cal div{border:2px solid var(--line);border-radius:10px;padding:4px 0;min-height:52px}
+.cal .head{border:0;min-height:0;font-weight:700}
+.cal .done{background:var(--blue);border-color:var(--ink);color:var(--on);font-weight:700}
+.cal .miss{border:2px dashed var(--ink)}
+.bar{display:grid;grid-template-columns:110px 1fr 40px;gap:8px;align-items:center;margin:8px 0}
+.bar i{display:block;height:16px;border-radius:8px;background:var(--bib);border:2px solid var(--ink)}
+.bar i[style^="width:0"]{border:0}
+input,select{width:100%;font:inherit;font-size:16px;padding:9px;border-radius:12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+li.off{opacity:.65;border:2px dashed var(--mute);box-shadow:none}
+.fig{width:96px;flex:none;color:var(--ink);background:var(--bg);border-radius:12px}
+li .txt{flex:1;text-align:left}
+#fig .fig{width:min(60vw,220px);margin:8px auto;display:block;background:var(--card)}
+#timer .ring{width:min(56vw,230px)}#clock{font-size:5rem!important}
+</style>
+</head>
+<body>
+<main>
+<button id="home" hidden>← Home</button>
+<section id="dash">
+<header class="hero">
+<svg class="court" viewBox="0 0 600 220" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs><pattern id="tri" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M3 17L9 6L15 17Z" fill="#7d3fc2"/></pattern></defs><rect width="600" height="220" fill="url(#tri)" opacity=".35"/><path d="M330 220C420 150 480 80 600 30V95C500 130 440 180 400 220Z" fill="#7d3fc2"/><path d="M405 220C445 182 505 134 600 102V118C510 148 455 192 425 220Z" fill="#fff"/><path d="M440 220C480 190 530 160 600 135V185C560 195 530 208 505 220Z" fill="#7d3fc2"/></svg>
+<svg class="ball" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="ballClip"><circle cx="50" cy="50" r="44"/></clipPath></defs><circle cx="50" cy="50" r="44" fill="#fff"/><path d="M51.3 51.8Q57.0 31.5 79.9 14.8M51.3 51.8Q30.2 52.6 3.8 39.4M51.3 51.8Q61.9 68.5 65.8 94.9M21.0 45.2Q28.0 18.3 47.4 4.2M33.7 50.0Q43.8 24.5 66.7 6.9M4.2 58.4Q36.8 63.2 59.2 67.6M12.2 75.5Q40.3 80.8 62.8 79.9M60.1 34.2Q76.4 52.2 77.3 87.8M68.5 24.5Q87.4 41.2 91.8 69.8" fill="none" stroke="#0c0a12" stroke-width="2.6" stroke-linecap="round" clip-path="url(#ballClip)"/><circle cx="50" cy="50" r="44" fill="none" stroke="#0c0a12" stroke-width="4"/><circle cx="50" cy="50" r="47" fill="none" stroke="#7d3fc2" stroke-width="3"/></svg>
+<h1>Centre Pass</h1>
+<p>Your netball training at a glance.</p>
+<div class="bibs" aria-hidden="true"><span>GS</span><span>GA</span><span>WA</span><span class="c">C</span><span>WD</span><span>GD</span><span>GK</span></div>
+</header>
+<div class="row per" id="per"></div>
+<div class="stats" id="dStats"></div>
+<div class="cal" id="dCal"></div>
+<p class="mute" id="dNext"></p>
+<button class="go" id="openSetup">Create a workout</button>
+<div class="tiles">
+<button class="tile" id="openHist"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="34" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 19H43M15 4V13M33 4V13" stroke="currentColor" stroke-width="3"/><path d="M16 30l5 5 10-10" stroke="var(--bib)" stroke-width="4" fill="none" stroke-linecap="round"/></svg><b>Full history</b><span>Log team training and matches, see your calendar and trends</span></button>
+<button class="tile" id="openLib"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="var(--pop)" stroke="currentColor" stroke-width="2.5"><circle cx="10" cy="12" r="5"/><circle cx="10" cy="24" r="5"/><circle cx="10" cy="36" r="5"/></g><path d="M20 12H43M20 24H43M20 36H36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><b>Exercise library</b><span id="libCount"></span></button>
+</div>
+<h2 id="dFocusH">Focus mix</h2><div id="dFocus"></div>
+<h2>Recent sessions</h2><ul id="dLast"></ul>
+</section>
+
+<section id="setup" hidden>
+<h1>Create a workout</h1>
+<p class="mute">Pick what you want to work on, then follow the clock.</p>
+<h2>Focus</h2><div class="row" id="focus"></div>
+<h2>Where are you training?</h2><div class="row" id="place"></div>
+<p class="mute" id="placeNote"></p>
+<h2>Equipment you have</h2><div class="row" id="kit"></div>
+<h2>Session length</h2><div class="row" id="mins"></div>
+<h2>Intensity</h2><div class="row" id="level"></div>
+<button class="go" id="build">Build my workout</button>
+</section>
+
+<section id="plan" hidden>
+<h1>Your session</h1>
+<p class="mute" id="summary"></p>
+<div id="list"></div>
+<button class="go" id="start">Start workout</button>
+<div class="row" style="margin-top:12px"><button id="again">Shuffle</button><button id="back">Change choices</button></div>
+</section>
+
+<section id="lib" hidden>
+<h1>Exercise library</h1>
+<p class="mute">Tap “Don’t pick” to keep a move out of your workouts until you turn it back on.</p>
+<button id="showAdd">+ Add an exercise</button>
+<div id="addBox" hidden>
+<p><label>Name<br><input id="xName" maxlength="40"></label></p>
+<p><label>Focus<br><select id="xFocus"></select></label></p>
+<p><label>Space<br><select id="xPlace"><option value="i">Indoors or outdoors</option><option value="o">Outdoors only</option></select></label></p>
+<p>Equipment needed</p><div class="row" id="xKit"></div>
+<p><label>Coaching tip<br><input id="xCue" maxlength="100"></label></p>
+<p id="xMsg" role="status"></p>
+<button id="xSave">Save to library</button>
+</div>
+<div id="libList"></div>
+</section>
+
+<section id="hist" hidden>
+<h1>Full history</h1>
+<p id="stats"></p>
+<button id="showLog">+ Add a session</button>
+<div id="logBox" hidden>
+<p><label>Type<br><select id="mType"><option>Team training with coach</option><option>Match</option><option>Gym</option><option>Run</option><option>Own workout</option><option>Other</option></select></label></p>
+<p><label>Date<br><input type="date" id="mDate"></label></p>
+<p><label>Start time<br><input type="time" id="mTime" value="18:00"></label></p>
+<p><label>Minutes<br><input type="number" id="mMins" min="1" max="600" value="60"></label></p>
+<p>Focus (optional)</p><div class="row" id="mFocus"></div>
+<p><label>Notes (optional)<br><input id="mNote" maxlength="120"></label></p>
+<p id="mMsg" role="status"></p>
+<button id="mSave">Save session</button>
+</div>
+<h2>My training days</h2><div class="row" id="days"></div>
+<p class="mute">Pick your days to see missed sessions.</p>
+<h2>Last 5 weeks</h2><div class="cal" id="cal"></div>
+<p class="mute">✓ trained, ✕ missed, • planned</p>
+<h2>Minutes per week</h2><div id="weeks"></div>
+<h2>Focus, last 4 weeks</h2><div id="trend"></div>
+<h2>Sessions</h2><ul id="log"></ul>
+</section>
+
+<section id="timer" hidden>
+<p id="phase"></p>
+<h1 id="now"></h1>
+<div id="fig"></div>
+<div class="ring" id="ring"><div><span id="clock"></span></div></div>
+<p id="cue"></p>
+<p class="mute" id="next"></p>
+<p class="mute" id="left"></p>
+<div class="row"><button id="prev">Previous</button><button id="pause">Pause</button><button id="skip">Skip</button></div>
+<div class="row"><button id="sound" aria-pressed="true">Beeps</button><button id="voice" aria-pressed="false">Voice</button><button id="quit">End workout</button></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const FOCUS={legs:'Legs',core:'Core',upper:'Upper body',jump:'Jumping power',agility:'Speed and footwork',fit:'Match fitness',skill:'Ball skills'};
+const KIT={ball:'Netball',hoop:'Hoop or post',feeder:'Feeder (spare person)',wall:'Wall',cones:'Cones or markers',rope:'Skipping rope',band:'Resistance band',weights:'Dumbbells'};
+// name | focus | i = small space, o = outdoor | kit needed | cue
+const EX=`Squats|legs|i||Sit hips back, knees track over toes.
+Hip raises|legs core|i||On your back, knees bent, feet flat. Lift hips to a straight line from shoulders to knees, then lower.
+Weighted hip raises|legs core|i|weights|Hold a dumbbell across your hips. Drive through heels, squeeze at the top, lower slowly.
+Reverse lunges|legs|i||Alternate legs, chest tall.
+Single-leg glute bridge|legs core|i||Drive through the heel, swap halfway.
+Side lunges|legs|i||Sit into one hip, other leg straight.
+Split squats|legs|i||Swap legs halfway.
+Wall sit|legs|i|wall|Thighs as level as you can, breathe.
+Banded side steps|legs|i|band|Stay low, keep tension on the band.
+Dumbbell Romanian deadlift|legs|i|weights|Flat back, hinge at the hips.
+Goblet squats|legs|i|weights|Hold one weight at your chest.
+Front plank|core|i||Straight line from head to heels.
+Hip rotations|core|i||Forearm plank. Twist at the hips so one hip lowers towards the mat, come back to centre, then the other. Shoulders stay square.
+Side plank|core|i||Swap sides halfway.
+Dead bugs|core|i||Lower back stays on the mat.
+Bird dogs|core|i||Reach long, hips level.
+Hollow hold|core|i||Ribs down, bend knees to make it easier.
+Russian twists with ball|core|i|ball|Rotate from the ribs, not just the arms.
+Banded anti-rotation press|core|i|band|Anchor band to the side, press out, resist the twist. Swap halfway.
+Press-ups|upper core|i||Drop to knees to keep good form.
+Plank shoulder taps|upper core|i||Keep hips still.
+Band rows|upper|i|band|Squeeze shoulder blades together.
+Dumbbell shoulder press|upper|i|weights|Brace your core, no back arching.
+Wall chest passes|upper skill|i|wall ball|Fast hands, step into the pass.
+Wall overhead passes|upper skill|i|wall ball|Snap from wrists and fingers.
+Squat jumps|jump legs|i||Explode up, land softly and reset.
+Calf pogos|jump|i||Small, quick, stiff ankles.
+Split-stance jumps|jump|i||Jump from a lunge, switch legs, control the landing.
+Snap down and stick|jump|i||Drop fast, freeze the landing for 2 seconds.
+Skipping|jump fit|i|rope|Light on the balls of your feet.
+Broad jumps|jump|o||Stick each landing, walk back.
+Rebound jumps at the post|jump skill|o|hoop ball|Toss off the ring, jump, catch at full stretch.
+Fast feet|agility fit|i||Quick ground contacts, stay low.
+Lateral hops and hold|agility jump|i||Hop side to side, hold each landing.
+Shadow defence shuffles|agility fit|i||Two steps each way, hands up.
+Cone shuffle drill|agility|o|cones|Shuffle between cones, don't cross your feet.
+T-drill|agility fit|o|cones|Sprint, shuffle, backpedal.
+Sprint and stick the landing|agility fit|o||10 m sprint, land on two feet and hold.
+Mountain climbers|fit core|i||Drive knees, hips low.
+Burpees|fit|i||Step back instead of jumping if form slips.
+High knees|fit|i||Pump your arms.
+Court shuttles|fit|o||Third line and back, then two thirds and back.
+Jog and sprint intervals|fit|o||Jog 20 m, sprint 20 m.
+Ball handling figure eights|skill|i|ball|Around and through the legs, eyes up.
+Goal shooting|skill|o|hoop ball|High release, bend knees, follow through.
+Shoot and chase rebound|skill fit|o|hoop ball|Shoot, collect before two bounces, reset.
+Feeder drive and receive|skill agility|o|feeder ball|Dodge, drive to the pass, land, pass back.
+Reaction catches|skill agility|i|feeder ball|Feeder varies the side; catch two-handed.
+Feeder high-ball takes|skill jump|i|feeder ball|Jump to meet a high feed, land balanced.
+Feeder defend and recover|agility skill|o|feeder ball|Recover to 0.9 m, hands over the ball.`.split('\n').map(l=>{const [n,f,p,k,c]=l.split('|');return{n,f:f.split(' '),p,k:k?k.split(' '):[],c}});
+const WARM=[['Jog on the spot','Build up gradually.'],['Leg swings','Front to back, then side to side.'],['Walking lunges with twist','Short steps if space is tight.'],['Arm circles','Small to big, both directions.'],['Pogos and landing practice','Gentle bounces, then soft two-foot landings.']];
+const COOL=[['Quad stretch','Swap legs halfway.'],['Hamstring stretch','Soft knee, hinge forward.'],['Calf stretch','Swap legs halfway.'],['Chest and shoulder stretch','Breathe slowly.']];
+
+// stick figure points: head neck hip knee foot knee foot elbow hand elbow hand
+const P={
+twistplank:'50,32 50,46 50,62 60,74 66,90 40,74 34,90 30,88 45,90 70,88 55,90',
+stand:'50,18 50,28 50,55 50,73 50,92 53,73 55,92 46,42 46,54 54,42 56,54',
+squat:'58,32 54,41 38,64 62,66 54,92 60,68 58,92 66,48 80,46 66,51 80,50',
+lunge:'50,20 50,30 50,58 68,66 70,92 38,80 22,90 45,44 48,54 55,44 52,54',
+bridge:'14,82 22,84 48,68 66,60 70,90 64,54 86,42 34,89 46,90 34,89 46,90',
+sidelunge:'36,28 38,38 38,64 20,74 20,92 60,78 80,92 32,52 44,52 46,52 44,52',
+wallsit:'36,26 34,36 34,66 60,66 60,92 58,68 57,92 40,52 52,62 40,52 52,62',
+wide:'50,24 50,34 50,60 36,72 30,92 64,72 70,92 40,46 46,58 60,46 54,58',
+hinge:'72,38 64,42 40,52 44,72 44,92 47,72 48,92 64,56 64,70 66,56 66,70',
+goblet:'56,32 53,41 38,64 62,66 54,92 60,68 58,92 60,58 66,47 60,58 66,47',
+plank:'82,60 73,65 48,74 32,81 14,90 32,81 14,90 72,90 86,90 72,90 86,90',
+press:'82,50 74,57 48,70 32,80 14,90 32,80 14,90 74,74 74,90 74,74 74,90',
+taps:'82,50 74,57 48,70 32,80 14,90 32,80 14,90 74,74 74,90 62,70 73,60',
+side:'80,46 72,56 48,72 30,81 12,90 30,81 12,90 72,90 84,90 72,38 72,22',
+dead:'14,82 24,86 50,86 50,60 68,60 66,80 88,78 24,66 24,50 12,74 2,70',
+bird:'76,46 66,54 40,56 40,90 22,90 22,56 4,52 66,72 66,90 80,52 94,48',
+hollow:'16,66 26,72 46,86 66,78 88,68 66,78 88,68 16,60 5,54 16,60 5,54',
+sit:'28,42 33,51 46,86 64,66 80,78 64,66 80,78 42,68 58,64 42,68 58,64',
+hold:'50,20 50,30 50,58 42,74 38,92 58,74 62,92 36,46 50,44 64,46 50,44',
+row:'50,20 50,30 50,57 54,74 50,92 56,74 60,92 38,44 52,44 38,44 52,44',
+overhead:'50,24 50,34 50,60 44,76 40,92 56,76 60,92 34,34 34,18 66,34 66,18',
+pass:'42,20 42,30 42,57 54,73 60,92 34,76 28,92 52,42 66,36 52,42 66,36',
+high:'42,22 42,32 42,58 54,74 60,92 34,76 28,92 52,20 62,9 52,20 62,9',
+jump:'50,14 50,23 50,48 60,60 53,74 43,63 40,76 42,12 40,3 58,12 60,3',
+split:'50,14 50,24 50,48 66,54 68,74 38,66 22,72 44,38 50,46 56,38 52,46',
+leap:'62,22 56,31 44,52 62,60 54,76 52,66 36,74 68,28 80,18 70,32 82,24',
+run:'58,18 54,28 46,54 64,62 62,82 34,70 18,68 42,38 48,50 66,40 72,28',
+climb:'80,50 72,57 46,66 62,74 52,88 30,78 12,90 72,74 72,90 72,74 72,90',
+knees:'50,18 50,28 50,54 68,52 66,72 50,73 48,90 40,40 48,50 62,40 68,28',
+defend:'50,26 50,36 50,60 32,72 28,92 68,72 72,92 32,34 26,16 68,34 74,16',
+shoot:'48,22 48,31 48,56 56,73 50,92 46,74 40,92 62,30 56,16 62,30 56,16',
+low:'50,30 50,40 50,60 32,72 28,92 68,72 72,92 38,56 47,72 62,56 53,72',
+quad:'50,18 50,28 50,55 50,73 50,92 53,74 37,63 42,46 37,63 62,40 74,42',
+ham:'74,44 66,49 40,56 57,73 74,92 46,74 36,92 60,63 64,72 60,63 64,72',
+calf:'62,20 60,30 50,56 66,72 66,92 38,74 24,92 74,40 88,36 74,40 88,36',
+chest:'52,18 50,28 50,55 50,73 50,92 53,73 55,92 38,40 26,48 38,40 26,48',
+swing:'50,18 50,28 50,55 66,64 82,68 50,73 50,92 38,36 28,42 62,36 72,42',
+circle:'50,18 50,28 50,55 45,74 42,92 55,74 58,92 34,30 18,28 66,30 82,28'};
+const ln=d=>`<path d="${d}" stroke="var(--blue)" stroke-width="2" fill="none"/>`,
+ball=(x,y)=>`<circle cx="${x}" cy="${y}" r="6" fill="var(--bib)"/>`,
+wt=(x,y)=>`<rect x="${x-6}" y="${y-3}" width="12" height="7" fill="var(--blue)"/>`,
+wall=x=>ln(`M${x} 0V92M${x+3} 0V92`),up=ln('M90 45V15M84 23L90 15L96 23'),
+across=ln('M25 10H75M32 4L25 10L32 16M68 4L75 10L68 16'),fwd=ln('M58 6H92M84 1L92 6L84 11'),
+cone=ln('M4 92L9 80L14 92M86 92L91 80L96 92'),post=ln('M90 92V14M76 14H90');
+const D={
+'Squats':['squat'],'Reverse lunges':['lunge'],'Single-leg glute bridge':['bridge'],'Side lunges':['sidelunge'],'Split squats':['lunge'],'Wall sit':['wallsit',wall(24)],
+'Banded side steps':['wide',ln('M36 72H64')+across],'Dumbbell Romanian deadlift':['hinge',wt(65,72)],'Goblet squats':['goblet',wt(68,45)],
+'Hip raises':['bridge',up],'Weighted hip raises':['bridge',up+wt(48,61)],'Front plank':['plank'],'Hip rotations':['plank',ln('M35 67Q48 48 61 67M54 65L61 67L63 60M61 81Q48 100 35 83M42 85L35 83L33 90')],'Side plank':['side'],'Dead bugs':['dead'],'Bird dogs':['bird'],'Hollow hold':['hollow'],'Russian twists with ball':['sit',ball(62,62)],
+'Banded anti-rotation press':['hold',ln('M0 44H50')],'Press-ups':['press'],'Plank shoulder taps':['taps'],'Band rows':['row',ln('M52 44H98')],
+'Dumbbell shoulder press':['overhead',wt(34,17)+wt(66,17)],'Wall chest passes':['pass',ball(74,35)+wall(94)],'Wall overhead passes':['high',ball(70,8)+wall(94)],
+'Squat jumps':['jump',up],'Calf pogos':['stand',up],'Split-stance jumps':['split',up],'Snap down and stick':['squat'],'Skipping':['stand','<ellipse cx="50" cy="52" rx="32" ry="44" stroke="var(--blue)" fill="none"/>'],
+'Broad jumps':['leap',fwd],'Rebound jumps at the post':['jump',post+ball(50,4)],'Fast feet':['wide',across],'Lateral hops and hold':['wide',across],
+'Shadow defence shuffles':['defend',across],'Cone shuffle drill':['defend',cone+across],'T-drill':['run',cone],'Sprint and stick the landing':['run',fwd],'Mountain climbers':['climb'],
+'Burpees':['press',up],'High knees':['knees'],'Court shuttles':['run',across],'Jog and sprint intervals':['run',fwd],'Ball handling figure eights':['low',ball(50,77)],
+'Goal shooting':['shoot',ball(58,9)+post],'Shoot and chase rebound':['shoot',ball(64,9)+post],'Feeder drive and receive':['run',ball(84,30)],'Reaction catches':['defend',ball(86,12)],
+'Feeder high-ball takes':['jump',ball(70,6)],'Feeder defend and recover':['defend',ball(90,30)],
+'Jog on the spot':['knees'],'Leg swings':['swing'],'Walking lunges with twist':['lunge',fwd],'Arm circles':['circle'],'Pogos and landing practice':['squat',up],
+'Quad stretch':['quad'],'Hamstring stretch':['ham'],'Calf stretch':['calf',wall(91)],'Chest and shoulder stretch':['chest']};
+function fig(n){
+  const d=D[n];if(!d)return'';
+  const p=P[d[0]].split(' '),h=p[0].split(',');
+  const l=(a,c='currentColor')=>`<polyline points="${a.map(i=>p[i]).join(' ')}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return `<svg class="fig" viewBox="0 0 100 100" role="img" aria-label="${n} position">${ln('M0 94H100')}${l([2,5,6],'var(--bib)')}${l([1,9,10],'var(--bib)')}${l([1,2,3,4])}${l([1,7,8])}<circle cx="${h[0]}" cy="${h[1]}" r="7" fill="currentColor"/>${d[1]||''}</svg>`;
+}
+
+let S={focus:['legs'],place:'indoor',kit:[],mins:30,level:'medium',per:'week'};
+try{S={...S,...JSON.parse(localStorage.getItem('cp')||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem('cp',JSON.stringify(S))}catch(e){}};
+
+function chips(id,key,opts,multi){
+  $(id).innerHTML='';
+  Object.entries(opts).forEach(([v,label])=>{
+    const b=document.createElement('button');b.textContent=label;
+    const on=multi?S[key].includes(v):String(S[key])===v;
+    b.setAttribute('aria-pressed',on);
+    b.onclick=()=>{
+      if(multi)S[key]=on?S[key].filter(x=>x!==v):[...S[key],v];
+      else S[key]=key==='mins'?+v:v;
+      save();chips(id,key,opts,multi);note();
+      $(id).children[Object.keys(opts).indexOf(v)].focus();
+    };
+    $(id).append(b);
+  });
+}
+const note=()=>$('placeNote').textContent=S.place==='indoor'?'Small space, mostly mat and on-the-spot moves. Clear the area before jumping.':'Room to run and jump, plus post and court drills.';
+chips('focus','focus',FOCUS,true);
+chips('place','place',{indoor:'Indoors',outdoor:'Outdoors'});
+chips('kit','kit',KIT,true);
+chips('mins','mins',{15:'15 min',30:'30 min',45:'45 min',60:'60 min'});
+chips('level','level',{easy:'Steady (30s on, 30s off)',medium:'Solid (40s on, 20s off)',hard:'Tough (45s on, 15s off)'});
+note();
+
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const usable=()=>EX.filter(e=>!off.includes(e.n)&&(S.place==='outdoor'||e.p==='i')&&e.k.every(k=>S.kit.includes(k))&&e.f.some(f=>S.focus.includes(f)));
+let main=[],rounds=1,work=40,rest=20;
+
+function build(){
+  if(!S.focus.length){alertMsg('Pick at least one focus.');return}
+  const all=usable();
+  if(!all.length){alertMsg('No moves match. Add equipment, choose outdoors, add a focus or check what you have switched off in the library.');return}
+  [work,rest]={easy:[30,30],medium:[40,20],hard:[45,15]}[S.level];
+  const mainSecs=S.mins*60-270;
+  const want=Math.min(8,all.length,Math.max(3,Math.floor(mainSecs/(2*(work+rest)))));
+  // take turns across the chosen focuses, favouring outdoor and equipment moves
+  const score=e=>Math.random()+(S.place==='outdoor'&&e.p==='o'?.6:0)+(e.k.length?.3:0);
+  const ranked=all.map(e=>[score(e),e]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+  main=[];
+  const order=shuffle(S.focus);
+  for(let i=0;main.length<want&&i<80;i++){
+    const m=ranked.find(e=>e.f.includes(order[i%order.length])&&!main.includes(e));
+    if(m)main.push(m);
+  }
+  rounds=Math.max(1,Math.round(mainSecs/(main.length*(work+rest)+60)));
+  show('plan');draw();
+}
+function alertMsg(t){$('placeNote').textContent=t;$('placeNote').scrollIntoView({block:'center'})}
+
+// jumping moves get a shorter work block and longer rest so each jump stays sharp
+const timing=e=>e.f[0]==='jump'?[Math.min(work,30),work+rest-Math.min(work,30)]:[work,rest];
+
+function steps(){
+  const out=[];
+  const add=(type,n,c,s)=>out.push({type,n,c,s});
+  add('ready','Get ready','Water nearby, space clear.',10);
+  on(WARM).forEach(([n,c])=>add('Warm-up',n,c,30));
+  for(let r=1;r<=rounds;r++){
+    main.forEach((e,i)=>{
+      const [w,x]=timing(e);
+      const prevRest=i?timing(main[i-1])[1]:(r===1?15:60);
+      add('Rest','Rest','Set up for the next move.',prevRest);
+      add(`Round ${r} of ${rounds}`,e.n,e.c,w);
+    });
+  }
+  on(COOL).forEach(([n,c])=>add('Cool-down',n,c,30));
+  return out;
+}
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+
+function draw(){
+  const total=steps().reduce((a,x)=>a+x.s,0);
+  $('summary').textContent=`About ${Math.round(total/60)} minutes: warm-up, ${rounds} round${rounds>1?'s':''} of ${main.length} moves, cool-down.`;
+  const items=a=>'<ul>'+a.map(([n,c])=>`<li>${fig(n)}<div class="txt"><b>${n}</b><div class="mute">30s. ${c}</div></div></li>`).join('')+'</ul>';
+  $('list').innerHTML='<h2>Warm-up</h2>'+items(on(WARM))+'<h2>Main circuit</h2><ul id="main"></ul><h2>Cool-down</h2>'+items(on(COOL));
+  const ul=$('main');
+  main.forEach((e,i)=>{
+    const [w,x]=timing(e),li=document.createElement('li');
+    li.innerHTML=`${fig(e.n)}<div class="txt"><b>${e.n}</b><div class="mute">${w}s work, ${x}s rest. ${e.c}</div></div>`;
+    const b=document.createElement('button');b.textContent='Swap';
+    b.onclick=()=>{
+      const o=shuffle(usable().filter(a=>!main.includes(a)));
+      if(!o.length){b.textContent='No other moves';return}
+      main[i]=o.find(a=>a.f.some(f=>e.f.includes(f)))||o[0];draw();
+    };
+    li.append(b);ul.append(li);
+  });
+}
+function show(id){$('home').hidden=id==='dash';$('home').textContent='← Home';['dash','setup','plan','timer','lib','hist'].forEach(s=>$(s).hidden=s!==id);if(id==='dash')drawDash();scrollTo(0,0)}
+
+let Q=[],i=0,end=0,remain=0,paused=false,tick=null,last=0,ac=null,lock=null;
+function beep(f=660,d=.15){
+  if($('sound').getAttribute('aria-pressed')!=='true'||!ac)return;
+  const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.2;
+  o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d);
+}
+function say(t){
+  if($('voice').getAttribute('aria-pressed')==='true'&&window.speechSynthesis){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}
+}
+async function wake(){try{lock=await navigator.wakeLock.request('screen')}catch(e){}}
+function load(n){
+  if(n>=Q.length){finish();return}
+  i=Math.max(0,n);const x=Q[i],nx=Q.slice(i+1).find(s=>s.type!=='Rest');
+  remain=x.s*1000;end=Date.now()+remain;last=0;
+  $('phase').textContent=x.type==='ready'?'':x.type;
+  $('now').textContent=x.n;
+  $('fig').innerHTML=fig(x.type==='Rest'?nx.n:x.n);
+  $('cue').textContent=x.type==='Rest'?`Coming up: ${nx.n}. ${nx.c}`:x.c;
+  $('next').textContent=x.type!=='Rest'&&nx?`Next: ${nx.n}`:'';
+  $('ring').style.setProperty('--c',x.type==='Rest'?'var(--rest)':'var(--bib)');
+  beep(x.type==='Rest'?440:880,.4);
+  say(x.type==='Rest'?`Rest. Next, ${nx.n}`:x.n);
+  paint();
+}
+function paint(){
+  if(!paused){const l=end-Date.now();spent+=Math.max(0,Math.min(remain,remain-l));remain=l}
+  const s=Math.max(0,Math.ceil(remain/1000));
+  $('clock').textContent=s;
+  $('ring').style.setProperty('--p',100-Math.max(0,remain)/(Q[i].s*10));
+  $('left').textContent='Time left in session: '+fmt(s+Q.slice(i+1).reduce((a,x)=>a+x.s,0));
+  if(!paused&&s<=3&&s>0&&s!==last){last=s;beep()}
+  if(!paused&&remain<=0)load(i+1);
+}
+function stop(){clearInterval(tick);tick=null;if(lock){lock.release().catch(()=>{});lock=null}if(window.speechSynthesis)speechSynthesis.cancel()}
+function finish(){
+  record();  stop();$('fig').innerHTML='';$('phase').textContent='';$('now').textContent='Session done';$('clock').textContent='0';
+  $('cue').textContent='Great work. Have a drink and note how it felt.';$('next').textContent=$('left').textContent='';
+  $('ring').style.setProperty('--p',100);$('ring').style.setProperty('--c','var(--pop)');$('quit').textContent='Back to start';
+}
+let off=[],custom=[];
+try{off=JSON.parse(localStorage.getItem('cp-off'))||[];custom=JSON.parse(localStorage.getItem('cp-custom'))||[]}catch(e){}
+EX.push(...custom);
+const on=a=>a.filter(x=>!off.includes(x[0]));
+const keep=()=>{try{localStorage.setItem('cp-off',JSON.stringify(off));localStorage.setItem('cp-custom',JSON.stringify(custom))}catch(e){}};
+
+function drawLib(){
+  $('libList').innerHTML='';
+  const group=(title,rows)=>{
+    const h=document.createElement('h2'),ul=document.createElement('ul');h.textContent=title;
+    rows.forEach(([n,info,mine])=>{
+      const li=document.createElement('li'),no=off.includes(n);
+      li.className=no?'off':'';
+      li.innerHTML=`${fig(n)}<div class="txt"><b>${n}</b><div class="mute">${no?'Switched off. ':''}${info}</div></div>`;
+      const b=document.createElement('button');b.textContent='Don’t pick';b.setAttribute('aria-pressed',no);
+      b.onclick=()=>{off=no?off.filter(x=>x!==n):[...off,n];keep();const y=scrollY;drawLib();scrollTo(0,y)};
+      li.append(b);
+      if(mine){
+        const d=document.createElement('button');d.textContent='Delete';
+        d.onclick=()=>{
+          if(d.textContent==='Delete'){d.textContent='Sure?';return}
+          custom=custom.filter(c=>c.n!==n);EX.splice(EX.findIndex(e=>e.n===n),1);off=off.filter(x=>x!==n);keep();drawLib();
+        };
+        li.append(d);
+      }
+      ul.append(li);
+    });
+    if(rows.length)$('libList').append(h,ul);
+  };
+  const mine=n=>custom.some(c=>c.n===n);
+  group('Warm-up',WARM.map(([n,c])=>[n,c]));
+  Object.entries(FOCUS).forEach(([k,label])=>group(label,EX.filter(e=>e.f[0]===k).map(e=>[e.n,`${e.p==='o'?'Outdoor':'Indoor or outdoor'}${e.k.length?', needs '+e.k.map(x=>KIT[x].toLowerCase()).join(' and '):''}`,mine(e.n)])));
+  group('Cool-down',COOL.map(([n,c])=>[n,c]));
+}
+let xKit=[];
+function kitChips(){
+  $('xKit').innerHTML='';
+  Object.entries(KIT).forEach(([k,label])=>{
+    const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',xKit.includes(k));
+    b.onclick=()=>{xKit=xKit.includes(k)?xKit.filter(x=>x!==k):[...xKit,k];b.setAttribute('aria-pressed',xKit.includes(k))};
+    $('xKit').append(b);
+  });
+}
+Object.entries(FOCUS).forEach(([k,v])=>$('xFocus').add(new Option(v,k)));
+$('openLib').onclick=()=>{show('lib');drawLib();kitChips()};
+$('showAdd').onclick=()=>$('addBox').hidden=!$('addBox').hidden;
+$('xSave').onclick=()=>{
+  const clean=id=>$(id).value.replace(/[<>&"|]/g,'').trim();
+  const n=clean('xName');
+  const taken=[...EX.map(e=>e.n),...WARM.map(x=>x[0]),...COOL.map(x=>x[0])].some(x=>x.toLowerCase()===n.toLowerCase());
+  if(!n||taken){$('xMsg').textContent=n?'That name is already in the library.':'Give the exercise a name.';return}
+  const e={n,f:[$('xFocus').value],p:$('xPlace').value,k:[...xKit],c:clean('xCue')||'Move with control and good form.'};
+  custom.push(e);EX.push(e);keep();
+  $('xName').value=$('xCue').value='';xKit=[];kitChips();drawLib();
+  $('xMsg').textContent=n+' added.';
+};
+
+let log=[],plans=[],spent=0,logged=true,began=0;
+try{log=JSON.parse(localStorage.getItem('cp-log'))||[];plans=JSON.parse(localStorage.getItem('cp-days'))||[]}catch(e){}
+const keepLog=()=>{try{localStorage.setItem('cp-log',JSON.stringify(log));localStorage.setItem('cp-days',JSON.stringify(plans))}catch(e){}};
+// sessions with under a minute of timed activity are not logged
+function record(){
+  if(logged||spent<60000)return;
+  logged=true;
+  const total=Q.reduce((a,x)=>a+x.s,0);
+  log.push({t:began,focus:[...S.focus],place:S.place,level:S.level,secs:Math.round(spent/1000),full:spent/1000>=total*.8});
+  keepLog();
+}
+const key=d=>new Date(d).toLocaleDateString('en-CA');
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const WD=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const planned=d=>{const p=plans.filter(x=>x.from<=key(d)).pop();return!!p&&p.days.includes((d.getDay()+6)%7)};
+const cell=(d,today,trained,out)=>{
+  const k=key(d),done=trained.has(k),plan=planned(d),miss=plan&&!done&&k<today&&!out;
+  return{miss,h:`<div class="${[done?'done':miss?'miss':'',k===today?'today':'',out?'out':''].join(' ').trim()}" title="${d.toDateString()}">${d.getDate()}<br>${done?'✓':miss?'✕':plan&&k>=today?'•':''}</div>`};
+};
+const logHtml=x=>`<div class="txt"><b>${new Date(x.t).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</b><div class="mute">${[x.type,x.focus.map(f=>FOCUS[f]).join(', ')].filter(Boolean).join(': ')}</div><div class="mute">${x.type?Math.round(x.secs/60)+' min'+(x.note?'. '+x.note:''):`${fmt(x.secs)} active, ${x.place}, ${x.full?'completed':'ended early'}`}</div></div>`;
+const bars=(el,rows)=>{
+  const max=Math.max(1,...rows.map(r=>r[1]));
+  $(el).innerHTML=rows.map(([l,v])=>`<div class="bar"><span>${l}</span><span><i style="width:${v/max*100}%"></i></span><b>${v}</b></div>`).join('');
+};
+function drawHist(){
+  const now=new Date();now.setHours(12,0,0,0);
+  const monday=addDays(now,-((now.getDay()+6)%7)),today=key(now);
+  const trained=new Set(log.map(x=>key(x.t)));
+  const current=plans.length?plans[plans.length-1].days:[];
+  $('days').innerHTML='';
+  WD.forEach((label,n)=>{
+    const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',current.includes(n));
+    b.onclick=()=>{
+      const days=current.includes(n)?current.filter(x=>x!==n):[...current,n];
+      plans=[...plans.filter(p=>p.from!==today),{from:today,days}];keepLog();drawHist();
+    };
+    $('days').append(b);
+  });
+  let cells=WD.map(d=>`<div class="head">${d}</div>`).join(''),missed=0;
+  for(let n=0;n<35;n++){
+    const c=cell(addDays(monday,n-28),today,trained);
+    if(c.miss)missed++;
+    cells+=c.h;
+  }
+  $('cal').innerHTML=cells;
+  const inWeek=w=>log.filter(x=>{const k=key(x.t);return k>=key(addDays(monday,-7*w))&&k<key(addDays(monday,7-7*w))});
+  $('stats').textContent=`This week: ${inWeek(0).length} session(s). Missed in the last 5 weeks: ${missed}.`;
+  bars('weeks',[5,4,3,2,1,0].map(w=>[w?addDays(monday,-7*w).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'This week',Math.round(inWeek(w).reduce((a,x)=>a+x.secs,0)/60)]));
+  const recent=log.filter(x=>key(x.t)>key(addDays(now,-28)));
+  bars('trend',Object.entries(FOCUS).map(([k,v])=>[v,recent.filter(x=>x.focus.includes(k)).length]));
+  $('log').innerHTML=log.length?'':'<li>No sessions yet. Finish a workout and it will appear here.</li>';
+  [...log].sort((a,b)=>b.t-a.t).forEach(x=>{
+    const li=document.createElement('li');
+    li.innerHTML=logHtml(x);
+    const b=document.createElement('button');b.textContent='Delete';
+    b.onclick=()=>{if(b.textContent==='Delete'){b.textContent='Sure?';return}log=log.filter(y=>y!==x);keepLog();drawHist()};
+    li.append(b);$('log').append(li);
+  });
+}
+let mFocus=[];
+function focusChips(){
+  $('mFocus').innerHTML='';
+  Object.entries(FOCUS).forEach(([k,label])=>{
+    const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',mFocus.includes(k));
+    b.onclick=()=>{mFocus=mFocus.includes(k)?mFocus.filter(x=>x!==k):[...mFocus,k];b.setAttribute('aria-pressed',mFocus.includes(k))};
+    $('mFocus').append(b);
+  });
+}
+$('showLog').onclick=()=>{
+  $('logBox').hidden=!$('logBox').hidden;
+  $('mDate').max=key(Date.now());$('mDate').value=$('mDate').value||key(Date.now());$('mMsg').textContent='';
+};
+$('mSave').onclick=()=>{
+  const date=$('mDate').value,mins=+$('mMins').value;
+  if(!date||date>key(Date.now())||!(mins>0&&mins<=600)){$('mMsg').textContent='Enter a date up to today and between 1 and 600 minutes.';return}
+  log.push({t:new Date(`${date}T${$('mTime').value||'12:00'}`).getTime(),type:$('mType').value,focus:[...mFocus],secs:Math.round(mins*60),note:$('mNote').value.replace(/[<>&"]/g,'').trim(),full:true});
+  keepLog();mFocus=[];focusChips();$('mNote').value='';drawHist();
+  $('mMsg').textContent='Session saved.';
+};
+$('openHist').onclick=()=>{show('hist');focusChips();drawHist()};
+function drawDash(){
+  const now=new Date();now.setHours(12,0,0,0);
+  const today=key(now),trained=new Set(log.map(x=>key(x.t))),month=S.per==='month';
+  $('per').innerHTML='';
+  [['week','This week'],['month','This month']].forEach(([v,l],n)=>{
+    const b=document.createElement('button');b.textContent=l;b.setAttribute('aria-pressed',S.per===v);
+    b.onclick=()=>{S.per=v;save();drawDash();$('per').children[n].focus()};
+    $('per').append(b);
+  });
+  const from=month?new Date(now.getFullYear(),now.getMonth(),1,12):addDays(now,-((now.getDay()+6)%7));
+  const to=month?new Date(now.getFullYear(),now.getMonth()+1,0,12):addDays(from,6);
+  const a=key(from),z=key(to);
+  let cells=WD.map(d=>`<div class="head">${d}</div>`).join(''),missed=0;
+  for(let d=addDays(from,-((from.getDay()+6)%7));key(d)<=key(addDays(to,6-(to.getDay()+6)%7));d=addDays(d,1)){
+    const k=key(d),c=cell(d,today,trained,k<a||k>z);
+    if(c.miss)missed++;
+    cells+=c.h;
+  }
+  $('dCal').innerHTML=cells;
+  const inP=log.filter(x=>{const k=key(x.t);return k>=a&&k<=z});
+  const current=plans.length?plans[plans.length-1].days:[];
+  const third=current.length?[missed,'Missed']:[new Set(inP.map(x=>key(x.t))).size,'Days active'];
+  $('dStats').innerHTML=[[inP.length,inP.length===1?'Session':'Sessions'],[Math.round(inP.reduce((s,x)=>s+x.secs,0)/60),'Minutes'],third].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+  let next='';
+  if(current.length)for(let n=0;n<8;n++){
+    const d=addDays(now,n);
+    if(planned(d)&&!(n===0&&trained.has(today))){next=n===0?'today':n===1?'tomorrow':d.toLocaleDateString('en-GB',{weekday:'long'});break}
+  }
+  $('dNext').textContent=current.length?(next?`Next planned session: ${next}.`:''):'Set your training days in Full history to spot missed sessions.';
+  $('libCount').textContent=`${EX.length} moves${off.length?`, ${off.length} switched off`:''}. Add your own.`;
+  const per=month?'this month':'this week';
+  $('dFocusH').textContent='Focus mix, '+per;
+  const rows=Object.entries(FOCUS).map(([k,v])=>[v,inP.filter(x=>x.focus.includes(k)).length]).filter(r=>r[1]);
+  if(rows.length)bars('dFocus',rows);else $('dFocus').innerHTML=`<p class="mute">Nothing logged ${per} yet.</p>`;
+  const recent=[...log].sort((p,q)=>q.t-p.t).slice(0,3);
+  $('dLast').innerHTML=recent.length?recent.map(x=>`<li>${logHtml(x)}</li>`).join(''):'<li>No sessions yet. Create a workout, or log team training and matches in Full history.</li>';
+}
+$('openSetup').onclick=()=>show('setup');
+
+$('build').onclick=$('again').onclick=build;
+$('home').onclick=()=>{
+  const b=$('home');
+  if(tick&&b.textContent==='← Home'){b.textContent='Tap again to end workout';setTimeout(()=>b.textContent='← Home',3000);return}
+  record();stop();show('dash');
+};
+$('back').onclick=()=>show('setup');
+$('start').onclick=()=>{
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+  Q=steps();spent=0;logged=false;began=Date.now();paused=false;$('pause').textContent='Pause';$('quit').textContent='End workout';
+  show('timer');load(0);stop();tick=setInterval(paint,200);wake();
+};
+$('pause').onclick=()=>{
+  if(!tick)return;
+  paused=!paused;
+  if(paused)remain=end-Date.now();else end=Date.now()+remain;
+  $('pause').textContent=paused?'Resume':'Pause';
+};
+$('skip').onclick=()=>{if(tick){load(i+1);if(paused)paint()}};
+$('prev').onclick=()=>{if(tick)load(i-1)};
+['sound','voice'].forEach(id=>$(id).onclick=()=>$(id).setAttribute('aria-pressed',$(id).getAttribute('aria-pressed')!=='true'));
+$('quit').onclick=()=>{record();stop();show('plan')};
+show('dash');
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tick)wake()});
+</script>
+<script>
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
